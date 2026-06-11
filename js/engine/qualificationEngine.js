@@ -55,25 +55,23 @@ export function calculateQualificationSummary(snapshot, tournament) {
       status = 'qualified';
     } else if (maxPossiblePoints < worstNthPoints) {
       status = 'eliminated';
-    } else {
-      // FIX: Use sortedTable for correct cutoff/bubble lookup
+    } else if (currentRank > qualifySpots) {
+      // Teams currently ranked below qualifying spots
+      // Check if they're tied at the cutoff boundary
       const cutoffTeam = sortedTable[qualifySpots - 1];
-      const bubbleTeam = sortedTable[qualifySpots];
+      const currentTeamPoints = currentPoints;
+      const cutoffPoints = cutoffTeam?.points || 0;
 
-      const tieAtCutoff =
-        cutoffTeam &&
-        bubbleTeam &&
-        cutoffTeam.points === bubbleTeam.points;
-
-      if (
-        tieAtCutoff &&
-        (currentRank === qualifySpots || currentRank === qualifySpots + 1) &&
-        teamRemaining > 0
-      ) {
+      // If tied at cutoff and still have matches, they need NRR
+      if (currentTeamPoints === cutoffPoints && teamRemaining > 0) {
         status = 'needs_nrr';
       } else {
-        status = 'in_contention';
+        // If below cutoff with no path to overtake, they're eliminated
+        status = 'eliminated';
       }
+    } else {
+      // Teams in top spots with remaining matches
+      status = 'in_contention';
     }
 
     const pointsBehindNth =

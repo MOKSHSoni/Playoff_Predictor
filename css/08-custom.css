@@ -316,6 +316,28 @@ header p {
 .pts-table tbody tr.qualify-row td { color: var(--text-primary); }
 .pts-table tbody tr.qualify-row { border-left: 2px solid var(--secondary); }
 
+/* Qualifying teams */
+.pts-table tbody tr.qualifying {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.08), transparent);
+  border-left: 4px solid var(--secondary);
+}
+
+.pts-table tbody tr.qualifying:hover {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.15), transparent);
+}
+
+/* Eliminated teams */
+.pts-table tbody tr.eliminated {
+  opacity: 0.6;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.05), transparent);
+  border-left: 4px solid var(--danger);
+}
+
+.pts-table tbody tr.eliminated:hover {
+  opacity: 0.8;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.12), transparent);
+}
+
 .rank-badge {
   display: inline-flex;
   align-items: center;

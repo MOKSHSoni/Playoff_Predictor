@@ -67,7 +67,8 @@ function initApp() {
   // BUG FIX: snapshot change only updates the DISPLAY (view), never modifies real data
   snapshotSelect?.addEventListener('change', () => {
     const viewSnap = loadSnapshot(snapshotSelect.value, snapshots);
-    renderPointsTable(viewSnap.table, 'points-table-panel', { showForm: false });
+    const summary = selectedTournament ? calculateQualificationSummary(viewSnap, selectedTournament) : null;
+    renderPointsTable(viewSnap.table, 'points-table-panel', { showForm: false, summary });
     renderFixturesPanel(viewSnap);
     updateTeamOptions(viewSnap);
   });
@@ -299,7 +300,8 @@ async function loadSchedule() {
   currentSnapshot = snapshots.find(s => s.id === 'latest') || snapshots[snapshots.length - 1];
   updateSnapshotOptions();
   updateTeamOptions(currentSnapshot);
-  renderPointsTable(currentSnapshot.table, 'points-table-panel', { showForm: false });
+  const summary = selectedTournament ? calculateQualificationSummary(currentSnapshot, selectedTournament) : null;
+  renderPointsTable(currentSnapshot.table, 'points-table-panel', { showForm: false, summary });
   renderFixturesPanel(currentSnapshot);
 }
 
@@ -342,7 +344,8 @@ function renderFixturesPanel(viewSnapshot) {
             <option value="">Select result</option>
             <option value="${nextMatch.team1}">${nextMatch.team1} wins</option>
             <option value="${nextMatch.team2}">${nextMatch.team2} wins</option>
-            <option value="tie">Tie / No Result</option>
+            <option value="tie">Tie</option>
+            <option value="noresult">No Result</option>
           </select>
           <div class="score-inputs">
             <input type="number" min="0" class="match-runs1" placeholder="${nextMatch.team1} runs" />
@@ -390,7 +393,7 @@ function applyMatchResult(matchId) {
   const fixture = schedule.fixtures.find(f => String(f.id) === String(matchId));
   if (!fixture) return;
   // Guard: don't double-count a match that's already completed
-  if (fixture.status === 'completed' || fixture.winner != null || fixture.result === 'tie') {
+  if (fixture.status === 'completed' || fixture.winner != null || fixture.result === 'tie' || fixture.result === 'noresult') {
     showError('This match result has already been recorded. Undo it first to re-enter.');
     return;
   }
@@ -408,6 +411,7 @@ function applyMatchResult(matchId) {
   addRecentResult({ matchId: fixture.id, fixture: { ...fixture }, timestamp: Date.now() });
 
   if (winner === 'tie') { fixture.result = 'tie'; fixture.winner = null; }
+  else if (winner === 'noresult') { fixture.result = 'noresult'; fixture.winner = null; }
   else if (winner) { fixture.result = 'win'; fixture.winner = winner; }
   if (runsTeam1)  fixture.runsTeam1  = Number(runsTeam1);
   if (runsTeam2)  fixture.runsTeam2  = Number(runsTeam2);
@@ -439,7 +443,8 @@ function rebuildAfterChange() {
   // BUG FIX: force selector to 'latest' after every result entry
   if (snapshotSelect) snapshotSelect.value = 'latest';
   updateTeamOptions(currentSnapshot);
-  renderPointsTable(currentSnapshot.table, 'points-table-panel', { showForm: false });
+  const summary = selectedTournament ? calculateQualificationSummary(currentSnapshot, selectedTournament) : null;
+  renderPointsTable(currentSnapshot.table, 'points-table-panel', { showForm: false, summary });
   renderFixturesPanel(currentSnapshot);
   if (outputPanel && !outputPanel.classList.contains('hidden')) analyze();
 }
@@ -459,14 +464,14 @@ async function analyze() {
     if (!schedule) await loadSchedule();
     const snapshotId = snapshotSelect.value;
     currentSnapshot = loadSnapshot(snapshotId, snapshots) || snapshots[snapshots.length - 1];
-    const selectedTeam = teamSelect.value;
+    const selectedTeam = (teamSelect.value || '').trim();
     if (!selectedTeam || !currentSnapshot) { showError('Select a snapshot and team before analyzing.'); return; }
 
     outputPanel.classList.remove('hidden');
-    renderPointsTable(currentSnapshot.table, 'points-table-panel', { showForm: false });
+    const summary  = calculateQualificationSummary(currentSnapshot, selectedTournament);
+    renderPointsTable(currentSnapshot.table, 'points-table-panel', { showForm: false, summary });
     renderFixturesPanel(currentSnapshot);
 
-    const summary  = calculateQualificationSummary(currentSnapshot, selectedTournament);
     const analysis = analyzeScenarios(currentSnapshot, selectedTeam, selectedTournament);
     const exactMargin = hasSingleMatchRemaining(currentSnapshot, selectedTeam)
       ? calculateExactMargin(currentSnapshot, selectedTeam, selectedTournament) : null;

@@ -663,7 +663,9 @@ function parseOvers(overs) {
 }
 
 export function findTeamRow(table, team) {
-  return table.find(row => row.team === team);
+  if (!team) return null;
+  const teamName = String(team).trim();
+  return table.find(row => row.team === teamName);
 }
 
 export function updateTableFromResults(table, fixtures, config) {
@@ -673,11 +675,16 @@ export function updateTableFromResults(table, fixtures, config) {
     const team2 = findTeamRow(updated, fixture.team2);
     if (!team1 || !team2) return;
 
-    if (fixture.result === 'tie' || fixture.result === 'noresult') {
+    if (fixture.result === 'tie') {
       team1.ties += 1;
       team2.ties += 1;
       team1.points += config.pointsForTie;
       team2.points += config.pointsForTie;
+    } else if (fixture.result === 'noresult') {
+      team1.noResults = (team1.noResults || 0) + 1;
+      team2.noResults = (team2.noResults || 0) + 1;
+      team1.points += config.pointsForNoResult;
+      team2.points += config.pointsForNoResult;
     } else if (fixture.winner === fixture.team1) {
       team1.wins += 1;
       team2.losses += 1;

@@ -7,7 +7,7 @@
  * Render the points table.
  * @param {Array} table  - Sorted array of team row objects
  * @param {string} containerId - ID of the DOM element to render into
- * @param {Object} opts  - Options: { showForm: boolean }
+ * @param {Object} opts  - Options: { showForm: boolean, summary: Array }
  */
 export function renderPointsTable(table, containerId, opts = {}) {
   const container = document.getElementById(containerId);
@@ -16,6 +16,14 @@ export function renderPointsTable(table, containerId, opts = {}) {
   if (!table || table.length === 0) {
     container.innerHTML = '<p class="muted">No data yet.</p>';
     return;
+  }
+
+  // Create a map of team → status for quick lookup
+  const teamStatusMap = {};
+  if (opts.summary && Array.isArray(opts.summary)) {
+    opts.summary.forEach(item => {
+      teamStatusMap[item.team] = item.status;
+    });
   }
 
   const nrrFmt = (n) => {
@@ -32,13 +40,23 @@ export function renderPointsTable(table, containerId, opts = {}) {
       const isTop4 = rank <= 4;
       const rankClass = rank === 1 ? 'rank-gold' : rank === 2 ? 'rank-silver' : rank === 3 ? 'rank-bronze' : '';
 
+      // Determine status class based on qualification summary
+      const teamName = row.team || row.name || '';
+      const status = teamStatusMap[teamName];
+      let statusClass = '';
+      if (status === 'eliminated') {
+        statusClass = 'eliminated';
+      } else if (status === 'qualified' || status === 'in_contention' || status === 'needs_nrr') {
+        statusClass = 'qualifying';
+      }
+
       return `
-      <tr class="${isTop4 ? 'qualify-row' : ''} ${rankClass}">
+      <tr class="${isTop4 ? 'qualify-row' : ''} ${rankClass} ${statusClass}">
         <td class="rank-cell">
           <span class="rank-badge">${rank}</span>
         </td>
         <td class="team-cell">
-          <span class="team-name">${row.team || row.name || '—'}</span>
+          <span class="team-name">${teamName}</span>
         </td>
         <td>${row.played ?? 0}</td>
         <td class="wins-col">${row.wins ?? row.won ?? 0}</td>
