@@ -1,0 +1,275 @@
+/* Builder Styles */
+.builder-container {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 2rem;
+}
+
+.builder-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.builder-sidebar {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: fit-content;
+  position: sticky;
+  top: 1rem;
+}
+
+.builder-sidebar h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+
+.builder-form {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.builder-form h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.form-section {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.form-section h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.team-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.team-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.team-item .team-name {
+  font-weight: 600;
+}
+
+.team-item .team-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.team-item .btn-small {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  border-radius: 4px;
+}
+
+.match-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.match-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.match-item .match-teams {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.match-item .match-vs {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.match-item .match-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.match-item .btn-small {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  border-radius: 4px;
+}
+
+.builder-preview {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.builder-preview h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.preview-content {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 1rem;
+  font-family: monospace;
+  white-space: pre-wrap;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.drag-drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.drag-drop-zone:hover,
+.drag-drop-zone.drag-over {
+  border-color: var(--accent);
+  background: rgba(106, 201, 255, 0.05);
+  color: var(--text);
+}
+
+.drag-drop-zone .drag-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.builder-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  position: relative;
+}
+
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 100%;
+  width: calc(100% - 30px);
+  height: 2px;
+  background: var(--border);
+  z-index: 1;
+}
+
+.step.completed:not(:last-child)::after {
+  background: var(--success);
+}
+
+.step .step-number {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  z-index: 2;
+  position: relative;
+  background: var(--bg);
+}
+
+.step.active .step-number {
+  background: var(--accent);
+  color: #061025;
+  border-color: var(--accent);
+}
+
+.step.completed .step-number {
+  background: var(--success);
+  color: #061025;
+  border-color: var(--success);
+}
+
+.step .step-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.step.active .step-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.step.completed .step-label {
+  color: var(--success);
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .builder-container {
+    grid-template-columns: 1fr;
+  }
+
+  .builder-sidebar {
+    position: static;
+  }
+
+  .builder-steps {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .step {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  .step:not(:last-child)::after {
+    top: 15px;
+    left: 15px;
+    width: 2px;
+    height: calc(100% + 1rem);
+  }
+}

@@ -1,0 +1,416 @@
+/* ============================================================
+   FILE: 04-tabs.css
+   Scenario Tabs & Tab Navigation
+   Pill-style interactive tabs with smooth transitions
+   ============================================================ */
+
+/* Tabs Container */
+.tabs-container {
+  margin: var(--space-xl) 0;
+}
+
+/* Tab Bar */
+.tabs {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+  border-bottom: var(--glass-border);
+  position: relative;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tab Button */
+.tab-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-base);
+  user-select: none;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tab-button:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border-color: var(--border-active);
+  transform: scale(1.02);
+}
+
+.tab-button.active {
+  background: var(--gradient-primary);
+  color: white;
+  border-color: transparent;
+  box-shadow: var(--shadow-glow-blue);
+}
+
+.tab-button.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: white;
+  border-radius: var(--radius-pill) var(--radius-pill) 0 0;
+  animation: slideDown var(--transition-base);
+}
+
+/* Tab Icon */
+.tab-icon {
+  font-size: var(--text-lg);
+}
+
+/* Tab Content */
+.tab-content {
+  display: none;
+  animation: fadeIn var(--transition-base);
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Scenario Panel */
+.scenario-panel {
+  background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  animation: slideUp var(--transition-slow);
+}
+
+.scenario-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--glass-border);
+}
+
+.scenario-panel__title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.scenario-panel__subtitle {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* Probability Cards (inside scenarios) */
+.probability-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  transition: all var(--transition-base);
+}
+
+.probability-card:hover {
+  border-color: var(--border-active);
+  background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));
+  box-shadow: var(--shadow-md);
+}
+
+.probability-card:last-child {
+  margin-bottom: 0;
+}
+
+.probability-card__team {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.probability-card__logo {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  color: white;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.probability-card__bar-container {
+  margin-bottom: var(--space-md);
+}
+
+.probability-card__bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.probability-card__bar {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.probability-card__bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: var(--radius-pill);
+  width: 0%;
+  transition: width var(--transition-slow) ease-out;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+}
+
+.probability-card__bar-fill.high {
+  background: linear-gradient(90deg, var(--secondary), var(--secondary-light));
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.probability-card__bar-fill.medium {
+  background: linear-gradient(90deg, var(--warning), #fbbf24);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
+
+.probability-card__bar-fill.low {
+  background: linear-gradient(90deg, var(--danger), var(--danger-light));
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+.probability-card__bar-fill.eliminated {
+  background: linear-gradient(90deg, #94a3b8, #64748b);
+  box-shadow: 0 0 10px rgba(100, 116, 139, 0.5);
+}
+
+.probability-card__percentage {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.probability-card__meta {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.probability-card__meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.probability-card__meta-icon {
+  font-size: var(--text-base);
+}
+
+/* Eliminated Card */
+.probability-card.eliminated {
+  background: linear-gradient(145deg, rgba(239, 68, 68, 0.05), var(--bg-surface));
+  border-color: var(--danger);
+  opacity: 0.7;
+}
+
+.probability-card.eliminated .probability-card__team {
+  color: var(--danger-light);
+  text-decoration: line-through;
+}
+
+.probability-card.eliminated .probability-card__percentage {
+  color: var(--danger);
+}
+
+/* Scenario Stats Grid */
+.scenario-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.scenario-stat {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  text-align: center;
+}
+
+.scenario-stat__label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+}
+
+.scenario-stat__value {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.scenario-stat__unit {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-left: var(--space-sm);
+  font-family: var(--font-sans);
+}
+
+/* Condition Box */
+.condition-box {
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.1), transparent);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.condition-box__title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--primary-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.condition-box__icon {
+  font-size: var(--text-base);
+}
+
+.condition-box__text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.condition-box__list {
+  margin-top: var(--space-md);
+  padding-left: var(--space-lg);
+  list-style: none;
+}
+
+.condition-box__list-item {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-sm);
+  position: relative;
+  padding-left: var(--space-lg);
+}
+
+.condition-box__list-item::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--secondary-light);
+  font-weight: 700;
+}
+
+/* Empty Scenarios */
+.no-scenarios {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+.no-scenarios__icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-lg);
+  opacity: 0.5;
+}
+
+.no-scenarios__title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.no-scenarios__text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* Responsive Tabs */
+@media (max-width: 1024px) {
+  .tabs {
+    padding: 0 var(--space-md) var(--space-lg) var(--space-md);
+  }
+
+  .tab-button {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-xs);
+  }
+
+  .scenario-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .tabs {
+    padding: 0 var(--space-md) var(--space-lg) var(--space-md);
+    gap: var(--space-xs);
+  }
+
+  .tab-button {
+    padding: var(--space-xs) var(--space-md);
+    font-size: var(--text-xs);
+  }
+
+  .tab-icon {
+    display: none;
+  }
+
+  .probability-card {
+    padding: var(--space-md);
+  }
+
+  .scenario-stats {
+    grid-template-columns: 1fr;
+  }
+}

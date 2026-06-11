@@ -1,0 +1,477 @@
+/* ============================================================
+   FILE: 03-table.css
+   Points Table Styles
+   Sticky headers, conditional row highlighting
+   ============================================================ */
+
+/* Points Table Container */
+.points-table-container {
+  background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  animation: slideUp var(--transition-slow);
+}
+
+/* Table Header */
+.table-header {
+  padding: var(--space-lg);
+  background: rgba(37, 99, 235, 0.05);
+  border-bottom: var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-header h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.table-controls {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+/* Search Input */
+.search-input {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  transition: all var(--transition-fast);
+  min-width: 200px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Table Wrapper with Scroll */
+.table-wrapper {
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+/* Main Table */
+.points-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+/* Table Head */
+.points-table thead {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.1), rgba(16, 185, 129, 0.1));
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.points-table th {
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--border-active);
+  white-space: nowrap;
+}
+
+.points-table th:nth-child(n + 4) {
+  text-align: center;
+}
+
+/* Sortable Headers */
+.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--transition-fast);
+}
+
+.sortable:hover {
+  color: var(--primary-light);
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.sortable::after {
+  content: '';
+  display: inline-block;
+  margin-left: var(--space-sm);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.sortable.sort-asc::after {
+  content: '↑';
+  opacity: 1;
+  color: var(--primary);
+}
+
+.sortable.sort-desc::after {
+  content: '↓';
+  opacity: 1;
+  color: var(--primary);
+}
+
+/* Table Body */
+.points-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: all var(--transition-fast);
+  background: var(--bg-surface);
+}
+
+.points-table tbody tr:hover {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.1), transparent);
+  border-left: 3px solid var(--primary);
+  padding-left: -3px;
+}
+
+/* Row Variants */
+.points-table tbody tr.qualifying {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.08), transparent);
+  border-left: 4px solid var(--secondary);
+}
+
+.points-table tbody tr.qualifying:hover {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.15), transparent);
+  border-left-color: var(--secondary-light);
+  box-shadow: inset 0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+.points-table tbody tr.eliminated {
+  opacity: 0.6;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.05), transparent);
+  border-left: 4px solid var(--danger);
+}
+
+.points-table tbody tr.eliminated:hover {
+  opacity: 0.8;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.12), transparent);
+}
+
+/* Table Cells */
+.points-table td {
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--border);
+}
+
+.points-table td:nth-child(n + 4) {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* Team Cell */
+.team-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.team-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  flex-shrink: 0;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+}
+
+.team-name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.team-name__full {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.team-name__short {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+/* Position/Rank Badge */
+.position-cell {
+  position: relative;
+  text-align: center;
+}
+
+.team-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  transition: all var(--transition-fast);
+}
+
+.team-rank.gold {
+  background: linear-gradient(135deg, #ffd700, #ffb347);
+  color: #061025;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.team-rank.silver {
+  background: linear-gradient(135deg, #c0c0c0, #a8a8a8);
+  color: #061025;
+  box-shadow: 0 0 10px rgba(192, 192, 192, 0.3);
+}
+
+.team-rank.bronze {
+  background: linear-gradient(135deg, #cd7f32, #a0522d);
+  color: white;
+  box-shadow: 0 0 10px rgba(205, 127, 50, 0.3);
+}
+
+/* Stat Cells */
+.stat-cell {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.points-cell {
+  color: var(--primary-light);
+  font-weight: 700;
+  font-size: var(--text-base);
+}
+
+.nrr-cell {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.nrr-positive {
+  color: var(--secondary-light);
+}
+
+.nrr-negative {
+  color: var(--danger-light);
+}
+
+/* Form Guide */
+.form-guide {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.form-result {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  transition: all var(--transition-fast);
+  cursor: default;
+}
+
+.form-result.win {
+  background: var(--secondary);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+}
+
+.form-result.loss {
+  background: var(--danger);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+}
+
+.form-result.draw {
+  background: var(--warning);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+}
+
+.form-result.noresult {
+  background: var(--text-muted);
+  box-shadow: 0 0 8px rgba(100, 116, 139, 0.4);
+}
+
+.form-result:hover {
+  transform: scale(1.25);
+}
+
+/* Table Footer */
+.table-footer {
+  padding: var(--space-lg);
+  background: rgba(0, 0, 0, 0.2);
+  border-top: var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+}
+
+.legend-color.qualifying {
+  background: var(--secondary);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+}
+
+.legend-color.eliminated {
+  background: var(--danger);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+}
+
+.legend-color.on-edge {
+  background: var(--warning);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+}
+
+/* Pagination */
+.table-pagination {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.table-pagination .btn {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-xs);
+  min-width: 32px;
+}
+
+.table-pagination .page-info {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Responsive Table */
+@media (max-width: 1024px) {
+  .points-table th,
+  .points-table td {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-xs);
+  }
+
+  .team-cell {
+    gap: var(--space-sm);
+  }
+
+  .team-logo {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+
+  .team-name__full {
+    font-size: var(--text-xs);
+  }
+}
+
+@media (max-width: 768px) {
+  .table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+  }
+
+  .table-controls {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    min-width: 100%;
+  }
+
+  .table-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+  }
+
+  .legend {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .points-table {
+    font-size: var(--text-xs);
+  }
+
+  .points-table th,
+  .points-table td {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  /* Hide less important columns on mobile */
+  .points-table th:nth-child(n + 7),
+  .points-table td:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .points-table th:nth-child(n + 5),
+  .points-table td:nth-child(n + 5) {
+    display: none;
+  }
+
+  .team-cell {
+    gap: var(--space-xs);
+  }
+
+  .team-logo {
+    width: 24px;
+    height: 24px;
+  }
+
+  .team-name__short {
+    display: none;
+  }
+}
